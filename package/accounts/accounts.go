@@ -6,7 +6,7 @@ import (
 )
 
 func Accounts(w http.ResponseWriter, r *http.Request, account map[int]int) {
-	for value, key := range account {
+	for key, value := range account {
 		fmt.Fprint(w, "Номер счета: ", key)
 		fmt.Fprint(w, "баланс счета:", account[value])
 	}

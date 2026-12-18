@@ -17,16 +17,16 @@ func Withdraw(w http.ResponseWriter, r *http.Request, account map[int]int) (stri
 	} else if errAmount != nil {
 		return "", errors.New("Укажите коректную сумму пополнения")
 	}
+	_, ok := account[id]
+
+	if ok == false {
+		return "", errors.New("К сожалению, счет не найден")
+	}
 	if amountNumber <= 0 {
 		return "", errors.New("Сумма не может быть отрицательной или нулевой")
 	}
 	if amountNumber > account[id] {
 		return "", errors.New("Сумма не может быть больше баланса")
-	}
-	_, ok := account[id]
-
-	if ok == false {
-		return "", errors.New("К сожалению, счет не найден")
 	}
 
 	account[id] -= amountNumber
